@@ -2,99 +2,133 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>BLIND — Archive</title>
+<title>BLIND — Архив</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; background: #fff; color: #202122; }
-  .top-bar { display: flex; justify-content: space-between; border-bottom: 1px solid #a2a9b1; padding-bottom: 8px; }
-  .tabs a { margin-right: 15px; text-decoration: none; color: #0645ad; font-weight: bold; }
-  .infobox { float: right; width: 250px; border: 1px solid #a2a9b1; background: #f8f9fa; padding: 10px; margin: 0 0 15px 15px; }
+  body { font-family: sans-serif; margin: 0; padding: 15px; background: #f6f6f6; color: #202122; }
+  .wrapper { max-width: 960px; margin: auto; background: #fff; border: 1px solid #a7d7f9; padding: 20px; }
+  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid #a2a9b1; padding-bottom: 10px; gap: 10px; }
+  .logo { font-family: Georgia, serif; font-size: 20px; font-weight: bold; }
+  .logo span { display: block; font-size: 11px; font-family: sans-serif; font-weight: normal; color: #54595d; }
+  .search-box { display: flex; gap: 5px; }
+  .search-box input { padding: 4px 8px; border: 1px solid #a2a9b1; }
+  .search-box button, #btn-lang { padding: 4px 8px; border: 1px solid #a2a9b1; background: #f8f9fa; cursor: pointer; }
+  #search-msg { background: #fee7e6; border: 1px solid #d33; padding: 8px; margin-top: 10px; display: none; font-size: 14px; }
+  .tabs { margin: 12px 0; border-bottom: 1px solid #a7d7f9; padding-bottom: 5px; }
+  .tabs a { margin-right: 15px; text-decoration: none; color: #0645ad; font-size: 14px; }
+  .tabs a.active { font-weight: bold; color: #000; border-bottom: 2px solid #0645ad; padding-bottom: 5px; }
+  h1, h2 { font-family: Georgia, serif; border-bottom: 1px solid #a2a9b1; font-weight: normal; }
+  .sub { font-size: 12px; color: #54595d; margin-top: -10px; margin-bottom: 15px; }
+  .infobox { float: right; width: 240px; border: 1px solid #a2a9b1; background: #f8f9fa; padding: 8px; margin: 0 0 15px 15px; font-size: 13px; }
+  .infobox-title { background: #cedff2; text-align: center; font-weight: bold; padding: 4px; margin-bottom: 6px; }
   .infobox img, .gallery img { width: 100%; height: auto; }
+  .toc { display: inline-block; border: 1px solid #a2a9b1; background: #f8f9fa; padding: 10px 15px; font-size: 13px; margin: 10px 0; }
   .talk-box { border-left: 3px solid #a2a9b1; padding-left: 12px; margin: 10px 0; }
+  @media (max-width: 600px) { .infobox { float: none; width: auto; margin: 10px 0; } }
 </style>
 </head>
 <body>
 
-<div class="top-bar">
+<div class="wrapper">
+  <div class="header">
+    <div class="logo">ARCHIVE-PEDIA<span>Свободный закрытый архив</span></div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Поиск / Search..." onkeydown="if(event.key==='Enter') runSearch()">
+      <button onclick="runSearch()">Найти</button>
+      <button onclick="switchLang()" id="btn-lang">English</button>
+    </div>
+  </div>
+
+  <div id="search-msg"></div>
+
   <div class="tabs">
-    <a href="#" onclick="showTab('article'); return false;">Статья / Article</a>
-    <a href="#" onclick="showTab('talk'); return false;">Обсуждение / Talk</a>
-  </div>
-  <button onclick="switchLang()" id="btn-lang">English</button>
-</div>
-
-<!-- РУССКАЯ ВЕРСИЯ -->
-<div id="ru">
-  <div id="ru-article">
-    <h1>BLIND</h1>
-    <div class="infobox">
-      <strong>BLIND</strong><br><br>
-      <img src="photo1.jpg" alt="BLIND"><br>
-      <small>Архивный снимок #1</small>
-      <p><b>Статус:</b> Активен<br>
-      <b>Появление:</b> Локальный сервер<br>
-      <b>Цель:</b> EYES / CREATOR<br>
-      <b>Особенность:</b> Слепота</p>
-    </div>
-    <p><b>BLIND</b> — тёмная худощавая аномалия высотой около 5 блоков. Угроза нейтральная: пока он лишь наблюдает за игроком.</p>
-    <h2>История</h2>
-    <p>Существо возникло после закрытого испытания [УДАЛЕНО]. Объект вытянулся, утратил внутренние органы, но сохранил разум.</p>
-    <h2>Поведение</h2>
-    <p>Ориентируется исключительно на звук шагов и разрушение блоков.</p>
-    <h2>Инцидент</h2>
-    <p>После сбоя процедуры усыпления субъект деформировался и, получив «донора», начал [УДАЛЕНО].</p>
-    <h2>Архив</h2>
-    <div class="gallery" style="max-width:300px;">
-      <img src="photo2.jpg" alt="Архив">
-      <small>Кадр из логов</small>
-    </div>
+    <a href="#" id="tab-article" class="active" onclick="showTab('article'); return false;">Статья / Article</a>
+    <a href="#" id="tab-talk" onclick="showTab('talk'); return false;">Обсуждение / Talk</a>
   </div>
 
-  <div id="ru-talk" style="display:none;">
-    <h2>Обсуждение: BLIND</h2>
-    <div class="talk-box">
-      <p>Статья не подтверждена. Выношу на удаление. — <i>Mod_04</i></p>
+  <!-- РУССКАЯ ВЕРСИЯ -->
+  <div id="ru">
+    <div id="ru-article">
+      <h1>BLIND</h1>
+      <div class="sub">Материал из закрытого архива</div>
+      <div class="infobox">
+        <div class="infobox-title">BLIND</div>
+        <img src="photo1.jpg" alt="BLIND">
+        <div style="text-align:center; font-size:11px; margin-bottom:6px;">Архивный снимок #1</div>
+        <b>Статус:</b> Активен<br>
+        <b>Появление:</b> Локальный сервер<br>
+        <b>Цель:</b> EYES / CREATOR<br>
+        <b>Особенность:</b> Нет зрения
+      </div>
+      <p><b>BLIND</b> — тёмная худощавая сущность высотой около 5 блоков. Угроза нейтральная: пока он лишь наблюдает за игроком.</p>
+      <div class="toc">
+        <b>Содержание</b><br>
+        1. История<br>2. Поведение<br>3. Инцидент<br>4. Медиафайлы
+      </div>
+      <h2>История</h2>
+      <p>Появился после закрытого испытания [УДАЛЕНО]. Объект вытянулся, утратил внутренние органы, но сохранил разум.</p>
+      <h2>Поведение</h2>
+      <p>Ориентируется исключительно на звук шагов, разрушение блоков,любое движение головы персонажей, а так же частично сердцебиение</p>
+      <h2>Инцидент</h2>
+      <p>После сбоя процедуры усыпления субъект деформировался и, получив «донора», начал [УДАЛЕНО].</p>
+      <h2>Медиафайлы</h2>
+      <div class="gallery" style="max-width:280px;">
+        <img src="photo2.jpg" alt="Архив">
+        <div style="font-size:11px;">Кадр из логов сервера</div>
+      </div>
+    </div>
+
+    <div id="ru-talk" style="display:none;">
+      <h1>Обсуждение: BLIND</h1>
       <div class="talk-box">
-        <p><b>Отмена.</b> Не трогай файл. — <i>CREATOR</i></p>
-        <div class="talk-box"><p><b>B.</b> — <i>00:00</i></p></div>
+        <p>Статья не подтверждена. Выношу на удаление. — <i>Mod_04</i></p>
+        <div class="talk-box">
+          <p><b>Отмена.</b> Не трогай файл. — <i>CREATOR</i></p>
+          <div class="talk-box"><p><b>B.</b> — <i>00:00</i></p></div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- ENGLISH VERSION -->
-<div id="en" style="display:none;">
-  <div id="en-article">
-    <h1>BLIND</h1>
-    <div class="infobox">
-      <strong>BLIND</strong><br><br>
-      <img src="photo1.jpg" alt="BLIND"><br>
-      <small>Archive capture #1</small>
-      <p><b>Status:</b> Active<br>
-      <b>Origin:</b> Local server<br>
-      <b>Target:</b> EYES / CREATOR<br>
-      <b>Trait:</b> Total blindness</p>
+  <!-- ENGLISH VERSION -->
+  <div id="en" style="display:none;">
+    <div id="en-article">
+      <h1>BLIND</h1>
+      <div class="sub">From the restricted archive</div>
+      <div class="infobox">
+        <div class="infobox-title">BLIND</div>
+        <img src="photo1.jpg" alt="BLIND">
+        <div style="text-align:center; font-size:11px; margin-bottom:6px;">Archive capture #1</div>
+        <b>Status:</b> Active<br>
+        <b>Origin:</b> Local server<br>
+        <b>Target:</b> EYES / CREATOR<br>
+        <b>Trait:</b> No vision
+      </div>
+      <p><b>BLIND</b> is a tall, gaunt dark figure nearly 5 blocks high. Neutral threat: currently it only watches the player.</p>
+      <div class="toc">
+        <b>Contents</b><br>
+        1. Origin<br>2. Behavior<br>3. Incident<br>4. Media
+      </div>
+      <h2>Origin</h2>
+      <p>Emerged after a classified trial [REDACTED]. The subject stretched unnaturally and lost all organs while keeping awareness.</p>
+      <h2>Behavior</h2>
+      <p>Tracks targets purely through footsteps and block vibrations.</p>
+      <h2>Incident</h2>
+      <p>Following a failed termination, the subject mutated and, after claiming a "donor", began [REDACTED].</p>
+      <h2>Media</h2>
+      <div class="gallery" style="max-width:280px;">
+        <img src="photo2.jpg" alt="Archive">
+        <div style="font-size:11px;">Recovered server frame</div>
+      </div>
     </div>
-    <p><b>BLIND</b> is a tall, gaunt dark figure standing nearly 5 blocks high. Currently passive, it only watches from afar.</p>
-    <h2>Origin</h2>
-    <p>Created during a classified trial [REDACTED]. The subject stretched unnaturally and lost all organs while keeping full awareness.</p>
-    <h2>Behavior</h2>
-    <p>Tracks targets purely through footsteps and block vibrations.</p>
-    <h2>Incident</h2>
-    <p>Following a failed termination, the subject mutated and, after claiming a "donor", began [REDACTED].</p>
-    <h2>Archive Media</h2>
-    <div class="gallery" style="max-width:300px;">
-      <img src="photo2.jpg" alt="Archive">
-      <small>Recovered log frame</small>
-    </div>
-  </div>
 
-  <div id="en-talk" style="display:none;">
-    <h2>Talk: BLIND</h2>
-    <div class="talk-box">
-      <p>Unverified entry. Marked for deletion. — <i>Mod_04</i></p>
+    <div id="en-talk" style="display:none;">
+      <h1>Talk: BLIND</h1>
       <div class="talk-box">
-        <p><b>Denied.</b> Leave this page alone. — <i>CREATOR</i></p>
-        <div class="talk-box"><p><b>B.</b> — <i>00:00</i></p></div>
+        <p>Unverified entry. Marked for deletion. — <i>Mod_04</i></p>
+        <div class="talk-box">
+          <p><b>Denied.</b> Leave this page alone. — <i>CREATOR</i></p>
+          <div class="talk-box"><p><b>B.</b> — <i>00:00</i></p></div>
+        </div>
       </div>
     </div>
   </div>
@@ -110,6 +144,8 @@
     document.getElementById(lang + '-article').style.display = tab === 'article' ? 'block' : 'none';
     document.getElementById(lang + '-talk').style.display = tab === 'talk' ? 'block' : 'none';
     document.getElementById('btn-lang').innerText = lang === 'ru' ? 'English' : 'Русский';
+    document.getElementById('tab-article').className = tab === 'article' ? 'active' : '';
+    document.getElementById('tab-talk').className = tab === 'talk' ? 'active' : '';
   }
 
   function switchLang() {
@@ -121,10 +157,25 @@
     tab = selectedTab;
     updateView();
   }
+
+  function runSearch() {
+    const val = document.getElementById('search-input').value.trim().toUpperCase();
+    const msg = document.getElementById('search-msg');
+    const clues = {
+      'B': '[ARCHIVE LOG]: Letter B confirmed. He is already inside.',
+      'CREATOR': '[ACCESS DENIED]: Creator profile is locked.',
+      'EYES': '[FILE MISSING]: Donor eyes were removed.',
+      'BEGUN': '[SYSTEM]: The observation has begun.'
+    };
+    if (!val) return;
+    msg.style.display = 'block';
+    msg.innerText = clues[val] || (lang === 'ru' ? 'Статья «' + val + '» не найдена в архиве.' : 'Page "' + val + '" not found in archive.');
+  }
 </script>
 
 </body>
 </html>
+
 
 
 
